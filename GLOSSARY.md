@@ -101,7 +101,7 @@ De stand van de **mood** aan het eind van het gesprek.
 **Ontgrendelen**:
 Informatie pas aan het LLM geven als aan een voorwaarde is voldaan. Dat kan lineair, losstaand of als combinatie.
 _Vermijd_: unlocken, triggeren
-_Ter bespreking_: **Is mood het enige variabele blok?** Bij **ontgrendelen** verandert er ook tekst in de context. Optie A: nu nog niet ontgrendelen, dan blijft **mood** het enige variabele **blok**. Optie B: wel ontgrendelen, dan is mood niet meer het enige.
+_Ter bespreking_: **Is mood het enige variabele blok?** Bij **ontgrendelen** verandert er ook tekst in de context. Optie A: nu nog niet ontgrendelen, dan blijft **mood** het enige variabele **blok**. Optie B: wel ontgrendelen, dan is mood niet meer het enige. Input uit de MCM Builder (7 dec): de blokkentabel van v0 en V2 kiest in feite optie B. Vijf blokken kunnen per karakter vast of ontgrendeld zijn (delen van de **persona**, zoals familie en achtergrond, en hoe het karakter de speler en het probleem ziet), en vijf andere zijn variabel. Voorstel: optie B.
 
 ## Voorgestelde inhoud
 
