@@ -6,6 +6,8 @@ De gedeelde begrippenlijst van het MCM-onderzoek binnen Mind The Gap, van Hidde 
 - `index.html`: een zoekpagina die `GLOSSARY.md` live inleest.
 - `CLAUDE.md`: de regels voor het aanpassen van `GLOSSARY.md`.
 
+Zoekpagina: https://claudecolleague-a11y.github.io/mtg-begrippen/
+
 ## Opzoeken
 
 Open de zoekpagina en typ in het zoekveld (of druk op `/`). Er wordt gezocht in het begrip, de afkorting, de omschrijving en de woorden achter _Vermijd_. Vetgedrukte woorden zijn links naar hun eigen begrip. Bovenaan staan alle open vragen (_Ter bespreking_).
