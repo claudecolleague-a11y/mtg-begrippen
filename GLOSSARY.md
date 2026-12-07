@@ -16,7 +16,7 @@ Een tekstdeel (prompt) dat in de context van het LLM komt. Een **MCM** bepaalt h
 _Vermijd_: module, component
 
 **Richting**:
-Een van de vier manieren om een **MCM** te bouwen: **single context**, **steps**, **multi-agent** of **multi-agent steps**.
+Een van de vier manieren om een **MCM** te bouwen: **single context**, **stepped**, **multi-agent** of **multi-agent stepped**.
 _Vermijd_: variant, architectuur
 
 **V0**:
@@ -40,15 +40,16 @@ _Vermijd_: sessie (zonder toevoeging)
 **Single context**:
 De **richting** waarbij alle **blokken** samen in één LLM-aanroep gaan. Dit is de eenvoudigste richting.
 
-**Steps**:
+**Stepped**:
 De **richting** waarbij de context is verdeeld over losse LLM-turns, die na elkaar lopen.
-_Vermijd_: reasoning steps
+_Vermijd_: steps, reasoning steps
 
 **Multi-agent**:
 De **richting** waarbij losse taken naar subagents gaan, zonder vaste volgorde.
 
-**Multi-agent steps**:
-De **richting** die **steps** combineert met subagents. De subagents werken parallel aan taken waar de stappen niet op hoeven te wachten.
+**Multi-agent stepped**:
+De **richting** die **stepped** combineert met subagents. De subagents werken parallel aan taken waar de stappen niet op hoeven te wachten.
+_Vermijd_: multi-agent steps
 
 ## Mensen en rollen
 
