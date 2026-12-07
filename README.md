@@ -5,6 +5,7 @@ De gedeelde begrippenlijst van het MCM-onderzoek binnen Mind The Gap, van Hidde 
 - `GLOSSARY.md`: de begrippen zelf. Dit is de enige bron.
 - `index.html`: een zoekpagina die `GLOSSARY.md` live inleest.
 - `CLAUDE.md`: de regels voor het aanpassen van `GLOSSARY.md`.
+- `.claude/skills/domain-modeling`: de skill die Claude helpt om begrippen scherp te krijgen.
 
 Zoekpagina: https://claudecolleague-a11y.github.io/mtg-begrippen/
 
