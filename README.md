@@ -10,7 +10,7 @@ Zoekpagina: https://claudecolleague-a11y.github.io/mtg-begrippen/
 
 ## Opzoeken
 
-Open de zoekpagina en typ in het zoekveld (of druk op `/`). Er wordt gezocht in het begrip, de afkorting, de omschrijving en de woorden achter _Vermijd_. Vetgedrukte woorden zijn links naar hun eigen begrip. Bovenaan staan alle open vragen (_Ter bespreking_).
+Open de zoekpagina en typ in het zoekveld (of druk op `/`). Er wordt gezocht in het begrip, de afkorting, de omschrijving en de woorden achter _Vermijd_. In de omschrijving en achter _Vermijd_ telt alleen het begin van een woord. Vetgedrukte woorden zijn links naar hun eigen begrip. Bovenaan staan alle open vragen (_Ter bespreking_).
 
 Een zoekopdracht kun je delen als link: `index.html?q=sessie`. Een los begrip: `index.html#mood`.
 

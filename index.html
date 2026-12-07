@@ -209,7 +209,8 @@ function render(doc) {
     if (s.title) html += `<h2>${esc(s.title)}</h2>`;
     html += s.intro.map((p) => `<p class="section-intro">${inline(p)}</p>`).join("");
     for (const e of s.entries) {
-      e.hay = norm([e.term, e.abbr, e.desc, e.avoid].join(" \n "));
+      e.name = norm([e.term, e.abbr].join(" "));
+      e.text = norm([e.desc, e.avoid].join(" \n "));
       html += `<article class="entry" id="${e.id}">
         <h3 class="term"><a class="self" href="#${e.id}">${esc(e.term)}</a>${e.abbr ? ` <span class="abbr">(${esc(e.abbr)})</span>` : ""}</h3>
         ${e.desc ? `<p class="desc">${inline(e.desc, e.id)}</p>` : ""}
@@ -229,6 +230,13 @@ function clearMarks(root) {
   root.querySelectorAll("mark").forEach((m) => m.replaceWith(document.createTextNode(m.textContent)));
   root.normalize();
 }
+// In de naam van een begrip telt elke plek; in de uitleg alleen het begin van een woord.
+// Anders vindt "min" ook "stemming".
+function findFrom(t, q, from, anywhere) {
+  let i = t.indexOf(q, from);
+  while (i > 0 && !anywhere && /[a-z0-9]/.test(t[i - 1])) i = t.indexOf(q, i + 1);
+  return i;
+}
 function markText(root, q) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   const nodes = [];
@@ -237,7 +245,8 @@ function markText(root, q) {
     const t = n.nodeValue, nt = norm(t);
     // norm() houdt de lengte gelijk voor gewone tekens; alleen markeren als dat zo is.
     if (nt.length !== t.length) continue;
-    let i = nt.indexOf(q);
+    const anywhere = !!n.parentElement.closest(".term");
+    let i = findFrom(nt, q, 0, anywhere);
     if (i < 0) continue;
     const frag = document.createDocumentFragment();
     let last = 0;
@@ -247,7 +256,7 @@ function markText(root, q) {
       m.textContent = t.slice(i, i + q.length);
       frag.append(m);
       last = i + q.length;
-      i = nt.indexOf(q, last);
+      i = findFrom(nt, q, last, anywhere);
     }
     frag.append(t.slice(last));
     n.replaceWith(frag);
@@ -265,7 +274,7 @@ function filter() {
     let any = false;
     for (const e of s.entries) {
       total++;
-      const hit = !q || e.hay.includes(q);
+      const hit = !q || e.name.includes(q) || findFrom(e.text, q, 0, false) >= 0;
       const el = document.getElementById(e.id);
       el.classList.toggle("hidden", !hit);
       if (hit) { any = true; shown++; if (q) markText(el, q); }
