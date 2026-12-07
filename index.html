@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>MTG begrippen</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230a0a0a%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-family=%22sans-serif%22 font-size=%2219%22 font-weight=%22700%22 fill=%22white%22 text-anchor=%22middle%22%3EB%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #0a0a0a;
+    --muted: #6b6b6b;
+    --line: #e6e6e6;
+    --line-strong: #0a0a0a;
+    --underline: #b5b5b5;
+    --mark: #e6e6e6;
+    --flash: #f2f2f2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0a0a0a;
+      --text: #ededed;
+      --muted: #8f8f8f;
+      --line: #262626;
+      --line-strong: #ededed;
+      --underline: #555555;
+      --mark: #333333;
+      --flash: #1a1a1a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 7rem; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 44rem; margin: 0 auto; padding: 0 16px; }
+  header.top {
+    position: sticky; top: 0; z-index: 5;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 0;
+  }
+  .search { display: flex; gap: 12px; align-items: center; }
+  .search input {
+    flex: 1; min-width: 0;
+    font: inherit; color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--line); border-radius: 6px;
+    padding: 8px 12px;
+    outline: none;
+    transition: border-color 150ms ease;
+  }
+  .search input:focus { border-color: var(--line-strong); }
+  .count { color: var(--muted); font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  nav.toc { display: flex; gap: 4px 16px; flex-wrap: wrap; margin-top: 8px; font-size: 14px; }
+  nav.toc a { color: var(--muted); text-decoration: none; transition: color 150ms ease; }
+  nav.toc a:hover { color: var(--text); }
+  h1 { font-size: 24px; line-height: 1.3; font-weight: 650; letter-spacing: -0.01em; margin: 32px 0 8px; }
+  .intro { color: var(--muted); margin: 0 0 24px; }
+  h2 {
+    font-size: 18px; font-weight: 650;
+    margin: 40px 0 0; padding-bottom: 8px;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .section-intro { color: var(--muted); font-size: 15px; margin: 12px 0 0; }
+  .entry { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .entry:last-child { border-bottom: 0; }
+  .entry:target, .entry.flash { animation: flash 1.5s ease-out; }
+  @keyframes flash { from { background: var(--flash); } to { background: transparent; } }
+  .term { font-weight: 650; font-size: 16px; margin: 0; }
+  .term .abbr { font-weight: 400; color: var(--muted); }
+  .term a.self { color: inherit; text-decoration: none; }
+  .desc { margin: 4px 0 0; }
+  .avoid { margin: 4px 0 0; font-size: 15px; color: var(--muted); }
+  .avoid .label, .discuss .label { font-weight: 600; }
+  .discuss { margin: 8px 0 0; font-size: 15px; padding-left: 12px; border-left: 2px solid var(--line-strong); }
+  a { color: inherit; text-decoration: underline; text-decoration-color: var(--underline); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: text-decoration-color 150ms ease; }
+  a:hover { text-decoration-color: currentColor; }
+  a.term-link { font-weight: 600; }
+  strong.unknown { font-weight: 600; }
+  mark { background: var(--mark); color: inherit; }
+  .open-box { border: 1px solid var(--line-strong); border-radius: 6px; padding: 16px; margin: 0 0 8px; }
+  .open-box h2 { border: 0; margin: 0 0 8px; padding: 0; font-size: 16px; }
+  .open-box ol { margin: 0; padding-left: 20px; }
+  .open-box li { margin: 8px 0 0; }
+  .open-box li .about { font-size: 14px; color: var(--muted); }
+  .empty, .error { color: var(--muted); padding: 32px 0; }
+  footer { color: var(--muted); font-size: 14px; padding: 32px 0 48px; border-top: 1px solid var(--line); margin-top: 24px; }
+  .hidden { display: none !important; }
+  @media (max-width: 520px) {
+    h1 { font-size: 21px; }
+    .count { display: none; }
+    nav.toc { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
+    nav.toc::-webkit-scrollbar { display: none; }
+    nav.toc a { white-space: nowrap; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="search">
+      <input id="q" type="search" placeholder="Zoek een begrip…" autocomplete="off" aria-label="Zoek een begrip">
+      <span class="count" id="count"></span>
+    </div>
+    <nav class="toc" id="toc" aria-label="Onderdelen"></nav>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <p class="empty">Begrippen laden…</p>
+</main>
+<footer class="wrap">
+  Deze pagina leest <a href="GLOSSARY.md">GLOSSARY.md</a> live in. De regels voor aanpassen staan in <a href="CLAUDE.md">CLAUDE.md</a>.
+</footer>
+<script>
+// Verbogen of afwijkende vormen die naar een begrip linken: vorm (kleine letters) → begrip.
+// Link je in GLOSSARY.md een nieuwe verbogen vorm, zet die dan hier bij.
+const forms = {
+  "blokken": "Blok",
+  "ontgrendeld": "Ontgrendelen",
+};
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const slug = (s) => norm(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+function parse(md) {
+  const doc = { title: "", intro: [], sections: [] };
+  let section = null;
+  const blocks = md.replace(/\r/g, "").split(/\n\s*\n/);
+  for (const raw of blocks) {
+    const lines = raw.split("\n").map((l) => l.trim()).filter(Boolean);
+    if (!lines.length) continue;
+    // Koppen kunnen boven een blok staan zonder lege regel ertussen.
+    while (lines.length && /^#{1,2} /.test(lines[0])) {
+      const l = lines.shift();
+      if (l.startsWith("## ")) {
+        section = { title: l.slice(3), intro: [], entries: [] };
+        doc.sections.push(section);
+      } else doc.title = l.slice(2);
+    }
+    if (!lines.length) continue;
+    const head = lines[0].match(/^\*\*(.+?)\*\*(?:\s*\((.+)\))?\s*:\s*$/);
+    if (head) {
+      const e = { term: head[1].trim(), abbr: head[2] ? head[2].trim() : "", desc: [], avoid: "", discuss: "" };
+      for (const l of lines.slice(1)) {
+        let m;
+        if ((m = l.match(/^_Vermijd_\s*:\s*(.*)$/))) e.avoid = m[1];
+        else if ((m = l.match(/^_Ter bespreking_\s*:\s*(.*)$/))) e.discuss = m[1];
+        else e.desc.push(l);
+      }
+      e.desc = e.desc.join(" ");
+      e.id = slug(e.term);
+      if (!section) { section = { title: "", intro: [], entries: [] }; doc.sections.push(section); }
+      section.entries.push(e);
+    } else {
+      const text = lines.join(" ");
+      if (section) section.intro.push(text); else doc.intro.push(text);
+    }
+  }
+  return doc;
+}
+
+let index = {}; // kleine letters → begrip-id
+function linkTarget(text) {
+  const k = text.toLowerCase();
+  if (index[k]) return index[k];
+  if (forms[k] && index[forms[k].toLowerCase()]) return index[forms[k].toLowerCase()];
+  return null;
+}
+
+function inline(s, selfId) {
+  return esc(s)
+    .replace(/\*\*(.+?)\*\*/g, (_, t) => {
+      const id = linkTarget(t);
+      if (id && id !== selfId) return `<a class="term-link" href="#${id}">${t}</a>`;
+      if (!id && !/[?!.]$/.test(t)) console.warn(`[begrippen] Vet woord zonder begrip: "${t}". Voeg het toe aan forms in index.html of maak er een begrip van.`);
+      return `<strong${id ? "" : ' class="unknown"'}>${t}</strong>`;
+    })
+    .replace(/(^|[\s(])_(.+?)_(?=[\s.,:;)]|$)/g, "$1<em>$2</em>");
+}
+
+function render(doc) {
+  index = {};
+  for (const s of doc.sections) for (const e of s.entries) index[e.term.toLowerCase()] = e.id;
+  if (doc.title) document.title = doc.title.replace(/:.*$/, "").trim() + " · begrippen";
+
+  const open = [];
+  for (const s of doc.sections) for (const e of s.entries) if (e.discuss) open.push(e);
+
+  let html = `<h1>${esc(doc.title || "Begrippen")}</h1>`;
+  html += doc.intro.map((p) => `<p class="intro">${inline(p)}</p>`).join("");
+  if (open.length) {
+    html += `<section class="open-box" id="ter-bespreking"><h2>Ter bespreking (${open.length})</h2><ol>`;
+    html += open.map((e) => `<li data-id="${e.id}">${inline(e.discuss)} <span class="about">bij <a href="#${e.id}">${esc(e.term)}</a></span></li>`).join("");
+    html += `</ol></section>`;
+  }
+  const toc = [];
+  for (const s of doc.sections) {
+    const sid = "deel-" + slug(s.title || "begrippen");
+    if (s.title) toc.push(`<a href="#${sid}">${esc(s.title)}</a>`);
+    html += `<section class="group" id="${sid}">`;
+    if (s.title) html += `<h2>${esc(s.title)}</h2>`;
+    html += s.intro.map((p) => `<p class="section-intro">${inline(p)}</p>`).join("");
+    for (const e of s.entries) {
+      e.hay = norm([e.term, e.abbr, e.desc, e.avoid].join(" \n "));
+      html += `<article class="entry" id="${e.id}">
+        <h3 class="term"><a class="self" href="#${e.id}">${esc(e.term)}</a>${e.abbr ? ` <span class="abbr">(${esc(e.abbr)})</span>` : ""}</h3>
+        ${e.desc ? `<p class="desc">${inline(e.desc, e.id)}</p>` : ""}
+        ${e.avoid ? `<p class="avoid"><span class="label">Vermijd:</span> ${inline(e.avoid, e.id)}</p>` : ""}
+        ${e.discuss ? `<p class="discuss"><span class="label">Ter bespreking:</span> ${inline(e.discuss, e.id)}</p>` : ""}
+      </article>`;
+    }
+    html += `</section>`;
+  }
+  html += `<p class="empty hidden" id="none">Geen begrip gevonden.</p>`;
+  $("#main").innerHTML = html;
+  $("#toc").innerHTML = toc.join("");
+  window.__doc = doc;
+}
+
+function clearMarks(root) {
+  root.querySelectorAll("mark").forEach((m) => m.replaceWith(document.createTextNode(m.textContent)));
+  root.normalize();
+}
+function markText(root, q) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const n of nodes) {
+    const t = n.nodeValue, nt = norm(t);
+    // norm() houdt de lengte gelijk voor gewone tekens; alleen markeren als dat zo is.
+    if (nt.length !== t.length) continue;
+    let i = nt.indexOf(q);
+    if (i < 0) continue;
+    const frag = document.createDocumentFragment();
+    let last = 0;
+    while (i >= 0) {
+      frag.append(t.slice(last, i));
+      const m = document.createElement("mark");
+      m.textContent = t.slice(i, i + q.length);
+      frag.append(m);
+      last = i + q.length;
+      i = nt.indexOf(q, last);
+    }
+    frag.append(t.slice(last));
+    n.replaceWith(frag);
+  }
+}
+
+function filter() {
+  const doc = window.__doc;
+  if (!doc) return;
+  const q = norm($("#q").value.trim());
+  const main = $("#main");
+  clearMarks(main);
+  let shown = 0, total = 0;
+  for (const s of doc.sections) {
+    let any = false;
+    for (const e of s.entries) {
+      total++;
+      const hit = !q || e.hay.includes(q);
+      const el = document.getElementById(e.id);
+      el.classList.toggle("hidden", !hit);
+      if (hit) { any = true; shown++; if (q) markText(el, q); }
+    }
+    const sec = document.getElementById("deel-" + slug(s.title || "begrippen"));
+    sec.classList.toggle("hidden", !any);
+    sec.querySelectorAll(".section-intro").forEach((p) => p.classList.toggle("hidden", !!q));
+  }
+  main.querySelectorAll(".intro, #ter-bespreking").forEach((el) => el.classList.toggle("hidden", !!q));
+  $("#none").classList.toggle("hidden", shown > 0);
+  $("#count").textContent = q ? `${shown} van ${total}` : `${total} begrippen`;
+  const url = new URL(location.href);
+  if (q) url.searchParams.set("q", $("#q").value.trim()); else url.searchParams.delete("q");
+  history.replaceState(null, "", url);
+}
+
+// Een link naar een begrip dat door de zoekopdracht verborgen is: zoekveld leegmaken en erheen.
+document.addEventListener("click", (ev) => {
+  const a = ev.target.closest('a[href^="#"]');
+  if (!a) return;
+  const el = document.getElementById(a.getAttribute("href").slice(1));
+  if (!el) return;
+  ev.preventDefault();
+  if (el.closest(".hidden")) { $("#q").value = ""; filter(); }
+  history.pushState(null, "", a.getAttribute("href") + "");
+  el.scrollIntoView({ behavior: "smooth", block: "start" });
+  el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+});
+
+$("#q").addEventListener("input", filter);
+document.addEventListener("keydown", (ev) => {
+  if (ev.key === "/" && document.activeElement !== $("#q")) { ev.preventDefault(); $("#q").focus(); }
+  if (ev.key === "Escape" && document.activeElement === $("#q")) { $("#q").value = ""; filter(); }
+});
+
+fetch("GLOSSARY.md", { cache: "no-cache" })
+  .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then((md) => {
+    render(parse(md));
+    const q = new URL(location.href).searchParams.get("q");
+    if (q) $("#q").value = q;
+    filter();
+    if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+  })
+  .catch((err) => {
+    $("#main").innerHTML = `<p class="error">GLOSSARY.md kon niet geladen worden (${esc(String(err.message || err))}).<br>Open de pagina via een webserver, bijvoorbeeld <code>python3 -m http.server</code>, niet als los bestand.</p>`;
+  });
+</script>
+</body>
+</html>
