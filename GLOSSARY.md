@@ -76,6 +76,7 @@ _Vermijd_: validator, judge
 De situatie die de **speler** oefent, met één **karakter** en een **doel**. Een scenario wordt in een **MCM** geplugd; een MCM is nooit voor één scenario gebouwd.
 _Vermijd_: casus, verhaal
 _Ter bespreking_: **Nieuw begrip scenariostappen?** Voorstel uit de MCM Builder (7 dec): de stappen binnen een scenario met hun voorwaarden, zoals de flowchart van v0. Vermijden: verhaalstappen, omdat "verhaal" al bij scenario vermeden wordt.
+_Ter bespreking_: **Nieuw begrip stapcheck?** Voorstel uit de MCM Builder (7 dec): de LLM-aanroep die beoordeelt of een stap in het scenario gehaald is (in v0 de "judge"). Het is geen **coach**. Vermijden: judge.
 
 **Spelsessie**:
 Eén afgeschermd spel van één **speler**, met alles wat daarin is gebeurd en **ontgrendeld**.
