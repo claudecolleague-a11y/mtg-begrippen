@@ -14,6 +14,7 @@ _Vermijd_: systeem, model (dat is het LLM zelf)
 **Blok**:
 Een tekstdeel (prompt) dat in de context van het LLM komt. Een **MCM** bepaalt hoe de blokken worden aangedragen.
 _Vermijd_: module, component
+_Ter bespreking_: **Welke labels geven we een blok?** Voorstel uit de MCM Builder (7 dec), uit de blokkentabel van v0 en V2, van statisch tot variabel: statisch (gelijk voor elk **karakter** en **scenario**, zoals **core rules**); variabel maar standaard (verandert elke beurt maar zit in elk **MCM**, zoals de chatgeschiedenis en het nieuwste bericht); statisch per karakter (vast tijdens het gesprek, anders per karakter); statisch per karakter of variabel (de **auteur** kiest per karakter of het vast is of **ontgrendeld** wordt); variabel (verandert tijdens het gesprek, zoals per **mood**).
 
 **Richting**:
 Een van de vier manieren om een **MCM** te bouwen: **single context**, **stepped**, **multi-agent** of **multi-agent stepped**.
