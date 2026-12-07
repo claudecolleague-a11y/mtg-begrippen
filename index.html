@@ -89,6 +89,16 @@
   .open-box ol { margin: 0; padding-left: 20px; }
   .open-box li { margin: 8px 0 0; }
   .open-box li .about { font-size: 14px; color: var(--muted); }
+  .badge {
+    display: inline-block; margin-left: 8px; padding: 0 6px;
+    font-size: 12px; font-weight: 600; line-height: 18px; vertical-align: 2px;
+    border: 1px solid var(--line-strong); border-radius: 4px;
+    color: var(--text); text-decoration: none; white-space: nowrap;
+  }
+  .badge.new { background: var(--text); color: var(--bg); }
+  .badge:hover { text-decoration: underline; }
+  .entry.recent { border-left: 2px solid var(--line-strong); padding-left: 12px; margin-left: -14px; }
+  #recent .when { font-size: 14px; color: var(--muted); }
   .empty, .error { color: var(--muted); padding: 32px 0; }
   footer { color: var(--muted); font-size: 14px; padding: 32px 0 48px; border-top: 1px solid var(--line); margin-top: 24px; }
   .hidden { display: none !important; }
@@ -148,11 +158,11 @@ function parse(md) {
     if (!lines.length) continue;
     const head = lines[0].match(/^\*\*(.+?)\*\*(?:\s*\((.+)\))?\s*:\s*$/);
     if (head) {
-      const e = { term: head[1].trim(), abbr: head[2] ? head[2].trim() : "", desc: [], avoid: "", discuss: "" };
+      const e = { term: head[1].trim(), abbr: head[2] ? head[2].trim() : "", desc: [], avoid: "", discuss: [] };
       for (const l of lines.slice(1)) {
         let m;
         if ((m = l.match(/^_Vermijd_\s*:\s*(.*)$/))) e.avoid = m[1];
-        else if ((m = l.match(/^_Ter bespreking_\s*:\s*(.*)$/))) e.discuss = m[1];
+        else if ((m = l.match(/^_Ter bespreking_\s*:\s*(.*)$/))) e.discuss.push(m[1]);
         else e.desc.push(l);
       }
       e.desc = e.desc.join(" ");
@@ -192,13 +202,14 @@ function render(doc) {
   if (doc.title) document.title = doc.title.replace(/:.*$/, "").trim() + " · begrippen";
 
   const open = [];
-  for (const s of doc.sections) for (const e of s.entries) if (e.discuss) open.push(e);
+  for (const s of doc.sections) for (const e of s.entries) for (const d of e.discuss) open.push({ e, d });
 
   let html = `<h1>${esc(doc.title || "Begrippen")}</h1>`;
   html += doc.intro.map((p) => `<p class="intro">${inline(p)}</p>`).join("");
+  html += `<section class="open-box hidden" id="recent"></section>`;
   if (open.length) {
     html += `<section class="open-box" id="ter-bespreking"><h2>Ter bespreking (${open.length})</h2><ol>`;
-    html += open.map((e) => `<li data-id="${e.id}">${inline(e.discuss)} <span class="about">bij <a href="#${e.id}">${esc(e.term)}</a></span></li>`).join("");
+    html += open.map(({ e, d }) => `<li data-id="${e.id}">${inline(d)} <span class="about">bij <a href="#${e.id}">${esc(e.term)}</a></span></li>`).join("");
     html += `</ol></section>`;
   }
   const toc = [];
@@ -215,13 +226,14 @@ function render(doc) {
         <h3 class="term"><a class="self" href="#${e.id}">${esc(e.term)}</a>${e.abbr ? ` <span class="abbr">(${esc(e.abbr)})</span>` : ""}</h3>
         ${e.desc ? `<p class="desc">${inline(e.desc, e.id)}</p>` : ""}
         ${e.avoid ? `<p class="avoid"><span class="label">Vermijd:</span> ${inline(e.avoid, e.id)}</p>` : ""}
-        ${e.discuss ? `<p class="discuss"><span class="label">Ter bespreking:</span> ${inline(e.discuss, e.id)}</p>` : ""}
+        ${e.discuss.map((d) => `<p class="discuss"><span class="label">Ter bespreking:</span> ${inline(d, e.id)}</p>`).join("")}
       </article>`;
     }
     html += `</section>`;
   }
   html += `<p class="empty hidden" id="none">Geen begrip gevonden.</p>`;
   $("#main").innerHTML = html;
+  $("#recent").dataset.empty = "1";
   $("#toc").innerHTML = toc.join("");
   window.__doc = doc;
 }
@@ -284,6 +296,8 @@ function filter() {
     sec.querySelectorAll(".section-intro").forEach((p) => p.classList.toggle("hidden", !!q));
   }
   main.querySelectorAll(".intro, #ter-bespreking").forEach((el) => el.classList.toggle("hidden", !!q));
+  const recent = $("#recent");
+  if (recent) recent.classList.toggle("hidden", !!q || !!recent.dataset.empty);
   $("#none").classList.toggle("hidden", shown > 0);
   $("#count").textContent = q ? `${shown} van ${total}` : `${total} begrippen`;
   const url = new URL(location.href);
@@ -310,6 +324,74 @@ document.addEventListener("keydown", (ev) => {
   if (ev.key === "Escape" && document.activeElement === $("#q")) { $("#q").value = ""; filter(); }
 });
 
+// ---- Recent gewijzigd: uit de GitHub-geschiedenis van GLOSSARY.md ----
+const REPO = "claudecolleague-a11y/mtg-begrippen";
+const RECENT_DAYS = 14;
+
+function entryKey(e) { return [e.abbr, e.desc, e.avoid, e.discuss.join("\n")].join("\n"); }
+function entriesOf(doc) {
+  const m = new Map();
+  for (const s of doc.sections) for (const e of s.entries) m.set(e.id, e);
+  return m;
+}
+function ago(d) {
+  const days = Math.floor((Date.now() - d) / 864e5);
+  if (days <= 0) return "vandaag";
+  if (days === 1) return "gisteren";
+  return `${days} dagen geleden`;
+}
+
+async function loadChanges(doc) {
+  const since = new Date(Date.now() - RECENT_DAYS * 864e5).toISOString();
+  const r = await fetch(`https://api.github.com/repos/${REPO}/commits?path=GLOSSARY.md&since=${since}&per_page=100`);
+  if (!r.ok) return;
+  const commits = (await r.json()).reverse(); // oud → nieuw
+  if (!commits.length) return;
+  // Basis: de versie vóór de oudste commit. De allereerste commit (geen ouder) is zelf de basis.
+  let base = commits[0].parents.length ? commits[0].parents[0].sha : commits.shift().sha;
+  if (!commits.length) return;
+  const raw = (sha) => fetch(`https://raw.githubusercontent.com/${REPO}/${sha}/GLOSSARY.md`).then((x) => { if (!x.ok) throw 0; return x.text(); });
+  const texts = await Promise.all([base, ...commits.map((c) => c.sha)].map(raw));
+  const versions = texts.map((t) => entriesOf(parse(t)));
+  const changes = new Map(); // id → {kind, from, date, sha, msg}
+  commits.forEach((c, i) => {
+    const prev = versions[i], cur = versions[i + 1];
+    const info = { date: new Date(c.commit.committer.date), sha: c.sha, msg: c.commit.message.split("\n")[0] };
+    const removed = [...prev.values()].filter((e) => !cur.has(e.id));
+    for (const e of cur.values()) {
+      const old = prev.get(e.id);
+      if (old && entryKey(old) === entryKey(e)) continue;
+      const before = changes.get(e.id);
+      let kind = old ? "changed" : "new", from = "";
+      if (!old) {
+        const avoid = norm(e.avoid);
+        const was = removed.find((x) => avoid.split(/,\s*/).some((w) => w.replace(/\s*\(.*$/, "").trim() === norm(x.term)));
+        if (was) { kind = "renamed"; from = was.term; }
+      }
+      if (before && before.kind !== "changed") { kind = before.kind; from = before.from; }
+      changes.set(e.id, { kind, from, ...info });
+    }
+  });
+  const current = entriesOf(doc);
+  const list = [...changes.entries()].filter(([id]) => current.has(id)).sort((a, b) => b[1].date - a[1].date);
+  if (!list.length) return;
+  const label = { new: "Nieuw", renamed: "Hernoemd", changed: "Aangepast" };
+  for (const [id, c] of list) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    el.classList.add("recent");
+    const title = `${c.msg} · ${c.date.toLocaleDateString("nl-NL", { day: "numeric", month: "long" })}${c.from ? ` · was: ${c.from}` : ""}`;
+    el.querySelector(".term").insertAdjacentHTML("beforeend",
+      `<a class="badge ${c.kind === "changed" ? "" : "new"}" href="https://github.com/${REPO}/commit/${c.sha}" target="_blank" rel="noopener" title="${esc(title)}">${label[c.kind]}</a>`);
+  }
+  const box = $("#recent");
+  box.innerHTML = `<h2>Recent gewijzigd (${list.length})</h2><ol>` + list.map(([id, c]) =>
+    `<li><a href="#${id}">${esc(current.get(id).term)}</a> · ${label[c.kind].toLowerCase()}${c.from ? ` (was ${esc(c.from)})` : ""} <span class="when">${ago(c.date)}</span></li>`).join("") +
+    `</ol><p class="when" style="margin:8px 0 0">De afgelopen ${RECENT_DAYS} dagen. Klik op een label voor de precieze wijziging.</p>`;
+  delete box.dataset.empty;
+  box.classList.toggle("hidden", !!$("#q").value.trim());
+}
+
 fetch("GLOSSARY.md", { cache: "no-cache" })
   .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
   .then((md) => {
@@ -318,6 +400,7 @@ fetch("GLOSSARY.md", { cache: "no-cache" })
     if (q) $("#q").value = q;
     filter();
     if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+    loadChanges(window.__doc).catch(() => {});
   })
   .catch((err) => {
     $("#main").innerHTML = `<p class="error">GLOSSARY.md kon niet geladen worden (${esc(String(err.message || err))}).<br>Open de pagina via een webserver, bijvoorbeeld <code>python3 -m http.server</code>, niet als los bestand.</p>`;

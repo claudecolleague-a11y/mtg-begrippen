@@ -11,7 +11,7 @@ Zoekpagina: https://claudecolleague-a11y.github.io/mtg-begrippen/
 
 ## Opzoeken
 
-Open de zoekpagina en typ in het zoekveld (of druk op `/`). Er wordt gezocht in het begrip, de afkorting, de omschrijving en de woorden achter _Vermijd_. In de omschrijving en achter _Vermijd_ telt alleen het begin van een woord. Vetgedrukte woorden zijn links naar hun eigen begrip. Bovenaan staan alle open vragen (_Ter bespreking_).
+Open de zoekpagina en typ in het zoekveld (of druk op `/`). Er wordt gezocht in het begrip, de afkorting, de omschrijving en de woorden achter _Vermijd_. In de omschrijving en achter _Vermijd_ telt alleen het begin van een woord. Vetgedrukte woorden zijn links naar hun eigen begrip. Bovenaan staan alle open vragen (_Ter bespreking_). Wat de afgelopen 14 dagen nieuw, hernoemd of aangepast is, krijgt een label en staat bovenaan onder _Recent gewijzigd_; het label linkt naar de wijziging op GitHub.
 
 Een zoekopdracht kun je delen als link: `index.html?q=sessie`. Een los begrip: `index.html#mood`.
 
